@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="eg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0c59a4"/><stop offset="100%" stop-color="#114a8b"/></linearGradient>
+    <linearGradient id="eg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#35c1f1"/><stop offset="100%" stop-color="#0078d4"/></linearGradient>
+    <linearGradient id="eg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38d49c"/><stop offset="100%" stop-color="#1aa37a"/></linearGradient>
+  </defs>
+  <path d="M57 44.5 C51.5 54 41.8 60 31 60 C15 60 4 47.6 4 32.5 C4 16.8 16.6 4 32.4 4 C46.8 4 59 14.5 60 28.5 C60.3 33.4 57 38 51.4 38 H28 C25.2 38 23.2 40.3 24.4 42.9 C26.6 47.6 32.7 50.1 40.2 49.4 C46.7 48.8 52.8 46.8 57 44.5 Z" fill="url(#eg2)"/>
+  <path d="M32.4 4 C16.6 4 4 16.8 4 32.5 C4 41.6 8.3 49.6 15.1 54.6 C10.4 47.8 11.4 37.8 19.2 32.5 C24.3 29 31.3 29.2 36.2 31.8 C41.6 34.7 46 38 51.4 38 C57 38 60.3 33.4 60 28.5 C59 14.5 46.8 4 32.4 4 Z" fill="url(#eg3)"/>
+  <path d="M18.5 34.8 C12.6 40.5 13 50.6 20.5 55.9 C23.7 58.2 27.3 59.8 31 60 C41.8 60 51.5 54 57 44.5 C49.4 48.3 39.2 50 31.2 48.1 C23.2 46.2 19.5 40.6 21.8 34.2 C20.6 34.1 19.5 34.3 18.5 34.8 Z" fill="url(#eg1)"/>
+</svg>

@@ -2,20 +2,48 @@
   <img src="store-assets/icon512.png" alt="Font ironi" width="112" height="112" />
   <h1>Font ironi (فونت ایرونی)</h1>
   <p><strong>تغییر فونت فارسی وب‌سایت‌ها با فونت پیش‌فرض استعداد و ۴۱ فونت آزاد آفلاین، RTL هوشمند برای ۶۴ پلتفرم، محافظت ۸ لایه و ویرایشگر بصری CSS</strong></p>
+
+  <br />
   <p><strong>فونت ایرونی را برای مرورگر خود دریافت کنید:</strong></p>
+
+  <table>
+    <tr>
+      <td align="center" width="115">
+        <a href="https://chromewebstore.google.com/" title="دانلود برای گوگل کروم">
+          <img src="docs/images/browsers/chrome.svg" width="52" height="52" alt="Google Chrome" /><br />
+          <strong>Chrome</strong><br />
+          <sub>✅ فعال</sub>
+        </a>
+      </td>
+      <td align="center" width="115">
+        <a href="https://chromewebstore.google.com/" title="دانلود برای مایکروسافت اج">
+          <img src="docs/images/browsers/edge.svg" width="52" height="52" alt="Microsoft Edge" /><br />
+          <strong>Edge</strong><br />
+          <sub>✅ فعال</sub>
+        </a>
+      </td>
+      <td align="center" width="115">
+        <img src="docs/images/browsers/firefox.svg" width="52" height="52" alt="Firefox" /><br />
+        <sub>Firefox</sub><br />
+        <sub>بزودی...</sub>
+      </td>
+      <td align="center" width="115">
+        <img src="docs/images/browsers/opera.svg" width="52" height="52" alt="Opera" /><br />
+        <sub>Opera</sub><br />
+        <sub>بزودی...</sub>
+      </td>
+      <td align="center" width="115">
+        <img src="docs/images/browsers/safari.svg" width="52" height="52" alt="Safari" /><br />
+        <sub>Safari</sub><br />
+        <sub>بزودی...</sub>
+      </td>
+    </tr>
+  </table>
+
+  <p><em>✅ قابل نصب و اجرا روی <strong>Google Chrome</strong>، <strong>Microsoft Edge</strong>، <strong>Brave</strong>، <strong>Vivaldi</strong> و تمامی مرورگرهای مبتنی بر <strong>Chromium</strong></em></p>
   <p>
-    <a href="https://chromewebstore.google.com/">
-      <img src="https://img.shields.io/badge/Google%20Chrome-نصب%20برای%20کروم-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="نصب برای Google Chrome" />
-    </a>
-    <a href="https://chromewebstore.google.com/">
-      <img src="https://img.shields.io/badge/Microsoft%20Edge-نصب%20برای%20اج-059669?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="نصب برای Microsoft Edge" />
-    </a>
-    <img src="https://img.shields.io/badge/Firefox-بزودی...-64748b?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox بزودی" />
-    <img src="https://img.shields.io/badge/Safari-بزودی...-64748b?style=for-the-badge&logo=safari&logoColor=white" alt="Safari بزودی" />
-    <img src="https://img.shields.io/badge/Opera-بزودی...-64748b?style=for-the-badge&logo=opera&logoColor=white" alt="Opera بزودی" />
-  </p>
-  <p><em>✅ قابل نصب و اجرا روی <strong>Google Chrome</strong>، <strong>Microsoft Edge</strong> و تمامی مرورگرهای مبتنی بر <strong>Chromium</strong></em></p>
-  <p>
+    <a href="https://hamiabasy.github.io/font-ironi/">✨ صفحه رسمی و پیش‌نمایش زنده (GitHub Pages)</a>
+    •
     <a href="https://tarahyweb.com">🌐 وب‌سایت رسمی (tarahyweb.com)</a>
     •
     <a href="#-english-overview">English Overview</a>
