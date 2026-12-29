@@ -8,39 +8,7 @@
     "description": "Short name"
   },
   "extensionDescription": {
-    "message": "Persian typography extension with Estedad & 41 offline open-source fonts, Smart Auto-RTL for 64 platforms, 8-layer protection, and a visual CSS editor.",
+    "message": "Persian typography extension with Estedad & all offline open-source Persian fonts, Smart Auto-RTL for popular platforms, multi-layer protection, and a visual CSS editor.",
     "description": "Extension description in English"
-  },
-  "commandToggleStylebot": {
-    "message": "Toggle Visual CSS Editor (Stylebot)",
-    "description": "Shortcut for Stylebot visual editor"
-  },
-  "commandToggleSite": {
-    "message": "Toggle Font ironi on current website",
-    "description": "Shortcut for toggling current site"
-  },
-  "commandCycleRtl": {
-    "message": "Cycle RTL mode on current website",
-    "description": "Shortcut for cycling RTL mode"
-  },
-  "contextMenuTitle": {
-    "message": "Font ironi",
-    "description": "Root context menu title"
-  },
-  "contextMenuToggleSite": {
-    "message": "Toggle on this website",
-    "description": "Toggle current site from context menu"
-  },
-  "contextMenuStylebot": {
-    "message": "Open Visual CSS Editor",
-    "description": "Open Stylebot overlay"
-  },
-  "contextMenuCycleRtl": {
-    "message": "Cycle RTL direction mode",
-    "description": "Cycle RTL mode"
-  },
-  "contextMenuOpenStudio": {
-    "message": "Open Settings Studio",
-    "description": "Open options studio"
   }
 }

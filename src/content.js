@@ -47,23 +47,12 @@
 
   async function fetchBundledBuffer(relPath) {
     if (bufferCache.has(relPath)) return bufferCache.get(relPath);
-    try {
-      const url = chrome.runtime.getURL(relPath);
-      const res = await fetch(url);
-      if (res.ok) {
-        const buf = await res.arrayBuffer();
-        bufferCache.set(relPath, buf);
-        return buf;
-      }
-    } catch (_) {
-      // Fall back to Service Worker bridge (100% immune to page connect-src CSP)
-    }
-
-    const resp = await chrome.runtime.sendMessage({ type: "GET_BUNDLED_FONT_B64", path: relPath });
-    if (!resp || !resp.ok || !resp.b64) {
+    const url = chrome.runtime.getURL(relPath);
+    const res = await fetch(url);
+    if (!res.ok) {
       throw new Error("Could not load bundled font: " + relPath);
     }
-    const buf = base64ToArrayBuffer(resp.b64);
+    const buf = await res.arrayBuffer();
     bufferCache.set(relPath, buf);
     return buf;
   }
@@ -71,11 +60,13 @@
   async function fetchCustomFontBuffer(customId) {
     const key = "custom:" + customId;
     if (bufferCache.has(key)) return bufferCache.get(key);
-    const resp = await chrome.runtime.sendMessage({ type: "GET_CUSTOM_FONT_B64", id: customId });
-    if (!resp || !resp.ok || !resp.b64) {
+    const storageKey = "parstype_custom_font_" + customId;
+    const res = await new Promise((resolve) => chrome.storage.local.get([storageKey], resolve));
+    const b64 = res && res[storageKey];
+    if (!b64) {
       throw new Error("Could not load custom font: " + customId);
     }
-    const buf = base64ToArrayBuffer(resp.b64);
+    const buf = base64ToArrayBuffer(b64);
     bufferCache.set(key, buf);
     return buf;
   }
@@ -325,27 +316,6 @@
     return exclusions;
   }
 
-  function buildReadabilityCss() {
-    return `
-/* ParsType Readability Mode */
-body {
-  max-width: 820px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding: 28px 24px !important;
-  line-height: 1.95 !important;
-  font-size: 18px !important;
-}
-aside, [role="complementary"], [class*="sidebar"], [id*="sidebar"],
-[class*="banner"], [class*="advert"], [class*="promo"], [class*="cookie"] {
-  display: none !important;
-}
-img, video, figure {
-  max-width: 100% !important;
-  height: auto !important;
-}`;
-  }
-
   function buildMasterCss(config) {
     const fontStack = buildFontStack(config);
     const exclusions = buildIconAndCodeNotClause(config);
@@ -512,11 +482,6 @@ img, video, figure {
     }
     if (config.siteCss && config.siteCss.trim()) {
       blocks.push(`/* ParsType Site Custom CSS */\n${config.siteCss}`);
-    }
-
-    // 6. Optional Readability Mode
-    if (config.readability) {
-      blocks.push(buildReadabilityCss());
     }
 
     return blocks.join("\n\n");

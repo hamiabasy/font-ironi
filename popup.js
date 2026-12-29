@@ -60,13 +60,13 @@
     return bf ? bf.name : fontId;
   }
 
-  function buildFontItems(query) {
+  function buildFontGroups(query) {
     const q = (query || "").trim().toLowerCase();
-    const list = [];
+    const userFonts = [];
 
-    // Custom uploaded fonts first
+    // 1. Uploaded custom fonts
     (settings.customFonts || []).forEach((cf) => {
-      list.push({
+      userFonts.push({
         id: "custom:" + cf.id,
         name: cf.name,
         latinName: cf.format ? cf.format.toUpperCase() : "CUSTOM",
@@ -76,72 +76,103 @@
       });
     });
 
-    // Bundled 38 open-source fonts (favorites first!)
-    const favs = new Set(settings.favoriteFonts || []);
-    const sortedBundled = window.ParsTypeCatalog.BUNDLED_FONTS.slice().sort((a, b) => {
-      const af = favs.has(a.id) ? 0 : 1;
-      const bf = favs.has(b.id) ? 0 : 1;
-      return af - bf;
+    // 2. Saved / active system fonts
+    const sysSet = new Set(settings.savedSystemFonts || []);
+    const activeVal = getActiveEditingValues().fontId || "";
+    if (activeVal.startsWith("system:")) sysSet.add(activeVal.slice(7));
+    if ((settings.fontId || "").startsWith("system:")) sysSet.add(settings.fontId.slice(7));
+    sysSet.forEach((sysName) => {
+      userFonts.push({
+        id: "system:" + sysName,
+        name: sysName,
+        latinName: sysName,
+        tag: "سیستم",
+        pinned: true,
+        bundled: null
+      });
     });
 
-    sortedBundled.forEach((bf) => {
-      list.push({
+    // 3. Bundled 41 open-source fonts (favorites first)
+    const favs = new Set(settings.favoriteFonts || []);
+    const bundledList = window.ParsTypeCatalog.BUNDLED_FONTS.slice()
+      .sort((a, b) => (favs.has(a.id) ? 0 : 1) - (favs.has(b.id) ? 0 : 1))
+      .map((bf) => ({
         id: bf.id,
         name: bf.name,
         latinName: bf.latinName,
         tag: bf.variable ? "متغیر" : bf.hasFD ? "FD" : "آفلاین",
         pinned: favs.has(bf.id),
         bundled: bf
-      });
-    });
+      }));
 
-    if (!q) return list;
-    return list.filter(
-      (item) =>
-        item.name.toLowerCase().includes(q) ||
-        item.latinName.toLowerCase().includes(q) ||
-        item.id.toLowerCase().includes(q)
-    );
+    const filterFn = (item) =>
+      !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.latinName.toLowerCase().includes(q) ||
+      item.id.toLowerCase().includes(q);
+
+    return {
+      userFonts: userFonts.filter(filterFn),
+      bundledFonts: bundledList.filter(filterFn)
+    };
+  }
+
+  function createFontButton(item, activeFontId) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "font-item" + (activeFontId === item.id ? " active" : "");
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "font-item-name";
+    nameEl.textContent = item.name;
+    if (item.bundled) {
+      ensurePreviewFont(item.bundled);
+      nameEl.style.fontFamily = `"Preview-${item.bundled.id}", "Estedad", sans-serif`;
+    } else if (item.id.startsWith("system:")) {
+      nameEl.style.fontFamily = `"${item.name}", "Estedad", sans-serif`;
+    }
+
+    const metaEl = document.createElement("span");
+    metaEl.className = "font-item-meta";
+    if (item.pinned) {
+      const star = document.createElement("span");
+      star.textContent = "★";
+      star.style.color = "#f59e0b";
+      metaEl.appendChild(star);
+    }
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.tag;
+    metaEl.appendChild(tag);
+
+    btn.appendChild(nameEl);
+    btn.appendChild(metaEl);
+    btn.addEventListener("click", () => applyFieldChange({ fontId: item.id }));
+    return btn;
   }
 
   function renderFontList() {
     const container = $("font-list");
     const values = getActiveEditingValues();
-    const items = buildFontItems($("font-search").value);
+    const { userFonts, bundledFonts } = buildFontGroups($("font-search").value);
     container.innerHTML = "";
 
-    items.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "font-item" + (values.fontId === item.id ? " active" : "");
+    if (userFonts.length) {
+      const topSep = document.createElement("div");
+      topSep.className = "font-sep";
+      topSep.textContent = "فونت‌های سیستم و آپلودی شما";
+      container.appendChild(topSep);
+      userFonts.forEach((item) => container.appendChild(createFontButton(item, values.fontId)));
 
-      const nameEl = document.createElement("span");
-      nameEl.className = "font-item-name";
-      nameEl.textContent = item.name;
-      if (item.bundled) {
-        ensurePreviewFont(item.bundled);
-        nameEl.style.fontFamily = `"Preview-${item.bundled.id}", "Estedad", sans-serif`;
+      if (bundledFonts.length) {
+        const botSep = document.createElement("div");
+        botSep.className = "font-sep";
+        botSep.textContent = "فونت‌های آزاد داخلی";
+        container.appendChild(botSep);
       }
+    }
 
-      const metaEl = document.createElement("span");
-      metaEl.className = "font-item-meta";
-      if (item.pinned) {
-        const star = document.createElement("span");
-        star.textContent = "★";
-        star.style.color = "#f59e0b";
-        metaEl.appendChild(star);
-      }
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = item.tag;
-      metaEl.appendChild(tag);
-
-      btn.appendChild(nameEl);
-      btn.appendChild(metaEl);
-
-      btn.addEventListener("click", () => applyFieldChange({ fontId: item.id }));
-      container.appendChild(btn);
-    });
+    bundledFonts.forEach((item) => container.appendChild(createFontButton(item, values.fontId)));
   }
 
   function renderAll() {
@@ -207,8 +238,6 @@
 
     $("farsi-digits").checked = Boolean(values.farsiDigits);
     $("persian-only").checked = values.unicodeMode !== "all";
-    $("readability-toggle").checked = Boolean(values.readability);
-    $("readability-toggle").disabled = !hasHttpSite;
 
     $("review-strip").classList.toggle("hidden", Boolean(settings.reviewDismissed));
     const extId = chrome.runtime && chrome.runtime.id;
@@ -315,7 +344,15 @@
 
   $("open-stylebot").addEventListener("click", async () => {
     if (!activeTab || !activeTab.id) return;
-    await chrome.runtime.sendMessage({ type: "OPEN_STYLEBOT", tabId: activeTab.id });
+    try {
+      const resp = await chrome.tabs.sendMessage(activeTab.id, { type: "PARSTYPE_TOGGLE_STYLEBOT" }).catch(() => null);
+      if (!resp || !resp.handled) {
+        await chrome.scripting.executeScript({
+          target: { tabId: activeTab.id },
+          files: ["src/stylebot-overlay.js"]
+        });
+      }
+    } catch (_) {}
     window.close();
   });
 
@@ -327,23 +364,11 @@
     chrome.runtime.openOptionsPage();
   });
 
-  // One-Click Readability Toggle for active site
-  $("readability-toggle").addEventListener("change", async (e) => {
-    if (!activeHost) return;
-    settings = await window.ParsTypeStorage.updateSettings((s) => {
-      s.siteRules[activeHost] = Object.assign({}, s.siteRules[activeHost], { readability: e.target.checked });
-      return s;
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+      if (settings && settings.theme === "auto") applyTheme("auto");
     });
-    renderAll();
-  });
-
-  // Quick Typography Moods
-  document.querySelectorAll(".mood-chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const mood = (window.ParsTypeStorage.TYPOGRAPHY_MOODS || []).find((m) => m.id === chip.dataset.mood);
-      if (mood) applyFieldChange(mood.patch);
-    });
-  });
+  }
 
   // Hold-to-Compare Eye Button
   const compareBtn = $("compare-btn");

@@ -16,7 +16,6 @@ New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
 
 $includeFiles = @(
   "manifest.json",
-  "background.js",
   "popup.html",
   "popup.js",
   "styles.css",

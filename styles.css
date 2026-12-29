@@ -490,6 +490,24 @@ body.theme-light .badge {
   border-radius: 99px;
 }
 
+.font-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.font-sep::before,
+.font-sep::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
 .font-item {
   display: flex;
   align-items: center;

@@ -115,6 +115,7 @@
 
     // Review prompt state
     reviewDismissed: false,
+    syncEnabled: false,
 
     // Built-in Site Presets overrides
     presets: {},
@@ -127,6 +128,9 @@
 
     // Pinned favorite font IDs for quick access in Popup
     favoriteFonts: ["estedad", "estedad-fd", "vazirmatn", "mikhak", "arad", "shabnam", "sahel", "ibm-plex-sans-arabic"],
+
+    // Saved system font names (shown above separator in Popup)
+    savedSystemFonts: [],
 
     // Custom uploaded font metadata (actual binary stored in IndexedDB inside extension origin)
     // Array<{ id: string, name: string, format: string, size: number, weight: string, createdAt: number }>
@@ -152,6 +156,7 @@
     merged.favoriteFonts = Array.isArray(merged.favoriteFonts) && merged.favoriteFonts.length
       ? merged.favoriteFonts
       : DEFAULT_SETTINGS.favoriteFonts.slice();
+    merged.savedSystemFonts = Array.isArray(merged.savedSystemFonts) ? merged.savedSystemFonts : [];
     merged.customFonts = Array.isArray(merged.customFonts) ? merged.customFonts : [];
     return merged;
   }
@@ -188,7 +193,15 @@
   function saveSettings(settings) {
     const clean = deepMergeSettings(settings);
     return new Promise((resolve) => {
-      chrome.storage.local.set({ [STORAGE_KEY]: clean }, () => resolve(clean));
+      chrome.storage.local.set({ [STORAGE_KEY]: clean }, () => {
+        if (clean.syncEnabled && chrome.storage.sync) {
+          // Mirror lightweight settings to Google Account sync (exclude large custom font metadata)
+          const syncPayload = Object.assign({}, clean, { customFonts: [] });
+          chrome.storage.sync.set({ [STORAGE_KEY]: syncPayload }, () => resolve(clean));
+        } else {
+          resolve(clean);
+        }
+      });
     });
   }
 
@@ -298,7 +311,6 @@
       globalCss: settings.globalCss || "",
       siteCss: (siteRule && siteRule.customCss) || "",
       stylebotRules: (siteRule && Array.isArray(siteRule.stylebotRules) ? siteRule.stylebotRules : []),
-      readability: Boolean(siteRule && siteRule.readability),
       customFonts: settings.customFonts || []
     };
   }
@@ -338,7 +350,19 @@
     });
   }
 
+  function arrayBufferToBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    const chunkSize = 0x8000;
+    let binary = "";
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
   async function putCustomFontBinary(id, arrayBuffer, meta) {
+    const b64 = arrayBufferToBase64(arrayBuffer);
+    await new Promise((resolve) => chrome.storage.local.set({ ["parstype_custom_font_" + id]: b64 }, resolve));
     const db = await openFontDB();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");
@@ -359,6 +383,7 @@
   }
 
   async function deleteCustomFontBinary(id) {
+    await new Promise((resolve) => chrome.storage.local.remove(["parstype_custom_font_" + id], resolve));
     const db = await openFontDB();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(DB_STORE, "readwrite");

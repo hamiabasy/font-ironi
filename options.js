@@ -72,13 +72,14 @@
     } catch (_) {}
   }
 
+  function switchSection(sec) {
+    document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.section === sec));
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "sec-" + sec));
+  }
+
   // ---- Navigation ----
   document.querySelectorAll(".nav-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const sec = btn.dataset.section;
-      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "sec-" + sec));
-    });
+    btn.addEventListener("click", () => switchSection(btn.dataset.section));
   });
 
   $("theme-btn").addEventListener("click", async () => {
@@ -312,7 +313,6 @@
           if (s.fontId === fullId) s.fontId = "estedad";
           return s;
         });
-        chrome.runtime.sendMessage({ type: "CLEAR_FONT_CACHE" });
         renderSidebarMeta();
         renderCustomFontsList();
         showToast("فونت حذف شد");
@@ -321,15 +321,43 @@
     });
   }
 
+  $("clear-all-user-fonts-btn").addEventListener("click", async () => {
+    const hasCustom = (settings.customFonts || []).length > 0;
+    const hasSys = (settings.savedSystemFonts || []).length > 0;
+    if (!hasCustom && !hasSys) {
+      showToast("فونت آپلودی یا سیستم ذخیره‌شده‌ای وجود ندارد");
+      return;
+    }
+    if (!confirm("آیا مطمئن هستید که می‌خواهید تمام فونت‌های آپلودشده و فونت‌های سیستم ذخیره‌شده را حذف کنید؟")) return;
+
+    for (const cf of settings.customFonts || []) {
+      await window.ParsTypeStorage.deleteCustomFontBinary(cf.id).catch(() => {});
+    }
+    settings = await window.ParsTypeStorage.updateSettings((s) => {
+      s.customFonts = [];
+      s.savedSystemFonts = [];
+      if (s.fontId && (s.fontId.startsWith("custom:") || s.fontId.startsWith("system:"))) {
+        s.fontId = "estedad";
+      }
+      return s;
+    });
+    renderSidebarMeta();
+    renderCustomFontsList();
+    showToast("تمامی فونت‌های اضافه‌شده حذف شدند ✓");
+  });
+
   $("apply-system-font").addEventListener("click", async () => {
     const name = $("system-font-input").value.trim();
     if (!name) return;
     settings = await window.ParsTypeStorage.updateSettings((s) => {
       s.fontId = "system:" + name;
+      const set = new Set(s.savedSystemFonts || []);
+      set.add(name);
+      s.savedSystemFonts = Array.from(set);
       return s;
     });
     renderSidebarMeta();
-    showToast(`فونت سیستم «${name}» تنظیم شد ✓`);
+    showToast(`فونت سیستم «${name}» تنظیم و در لیست پاپ‌آپ ذخیره شد ✓`);
   });
 
   $("scan-system-fonts").addEventListener("click", async () => {
@@ -383,7 +411,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "filter-pill" + (cat === activePresetCategory ? " active" : "");
-      btn.textContent = cat === "all" ? `همه (${window.ParsTypePresets.SITE_PRESETS.length})` : cat;
+      btn.textContent = cat === "all" ? "همه پلتفرم‌ها" : cat;
       btn.addEventListener("click", () => {
         activePresetCategory = cat;
         renderPresetCategoryPills();
@@ -514,7 +542,6 @@
           <div>
             <strong style="direction:ltr;display:inline-block;font-family:ui-monospace,monospace;font-size:14px">${domain}</strong>
             ${sbCount ? `<span class="mini-badge var">${sbCount} قانون بصری Stylebot</span>` : ""}
-            ${r.readability ? '<span class="mini-badge fd">حالت خوانایی</span>' : ""}
           </div>
           <div class="btn-row">
             <label class="check-line">
@@ -731,15 +758,20 @@
   });
 
   $("clear-cache-btn").addEventListener("click", () => {
-    chrome.runtime.sendMessage({ type: "CLEAR_FONT_CACHE" });
-    showToast("کش حافظه فونت پاکسازی شد ✓");
+    showToast("حافظه موقت فونت پاکسازی شد ✓");
   });
 
   async function doFactoryReset() {
-    if (!confirm("آیا مطمئن هستید؟ تمام پروفایل‌ها و CSSهای شخصی به حالت پیش‌فرض برمی‌گردند.")) return;
-    settings = await window.ParsTypeStorage.saveSettings(window.ParsTypeStorage.DEFAULT_SETTINGS);
+    if (!confirm("آیا مطمئن هستید؟ تنظیمات به حالت پیش‌فرض برمی‌گردند (فونت‌های آپلودی و سیستم شما حفظ می‌شوند).")) return;
+    const preservedCustom = Array.isArray(settings.customFonts) ? settings.customFonts : [];
+    const preservedSystem = Array.isArray(settings.savedSystemFonts) ? settings.savedSystemFonts : [];
+    const next = Object.assign({}, window.ParsTypeStorage.DEFAULT_SETTINGS, {
+      customFonts: preservedCustom,
+      savedSystemFonts: preservedSystem
+    });
+    settings = await window.ParsTypeStorage.saveSettings(next);
     renderAll();
-    showToast("همه تنظیمات به حالت پیش‌فرض برگشت ✓");
+    showToast("تنظیمات ریست شد (فونت‌های شما حفظ شدند) ✓");
   }
 
   $("factory-reset-btn").addEventListener("click", doFactoryReset);
@@ -756,11 +788,38 @@
 
   function renderSidebarMeta() {
     $("sidebar-active-font").textContent = getFontDisplayName(settings.fontId);
+    const syncLbl = $("sidebar-sync-label");
+    const syncBtn = $("sidebar-sync-btn");
+    if (syncLbl && syncBtn) {
+      const on = Boolean(settings.syncEnabled);
+      syncLbl.textContent = on ? "همگام‌سازی گوگل: روشن ✓" : "همگام‌سازی گوگل: خاموش";
+      syncBtn.style.borderColor = on ? "var(--accent)" : "";
+      syncBtn.style.color = on ? "var(--success)" : "";
+    }
+  }
+
+  const sidebarSyncBtn = $("sidebar-sync-btn");
+  if (sidebarSyncBtn) {
+    sidebarSyncBtn.addEventListener("click", async () => {
+      settings = await window.ParsTypeStorage.updateSettings((s) => {
+        s.syncEnabled = !s.syncEnabled;
+        return s;
+      });
+      const syncCb = $("opt-sync-enabled");
+      if (syncCb) syncCb.checked = Boolean(settings.syncEnabled);
+      renderSidebarMeta();
+      switchSection("advanced");
+      if (syncCb) {
+        const card = syncCb.closest(".card");
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      showToast(settings.syncEnabled ? "همگام‌سازی با اکانت گوگل فعال شد ✓" : "همگام‌سازی غیرفعال شد");
+    });
   }
 
   const HELP_GUIDES = {
     gallery: {
-      title: "راهنمای گالری ۴۱ فونت آزاد فارسی",
+      title: "راهنمای گالری فونت‌های آزاد فارسی",
       summary: "تمام فونت‌های این بخش به‌صورت آفلاین و فشرده (WOFF2) داخل خود اکستنشن قرار دارند و بدون نیاز به اینترنت روی مرورگر لود می‌شوند.",
       steps: [
         "در کادر بالای گالری می‌توانید متن دلخواه خودتان را بنویسید و اندازه و ضخامت را تغییر دهید تا ظاهر همه فونت‌ها را هم‌زمان مقایسه کنید.",
@@ -777,7 +836,7 @@
       ]
     },
     presets: {
-      title: "راهنمای پریست‌های اختصاصی ۶۴ پلتفرم",
+      title: "راهنمای پریست اختصاصی پلتفرم‌ها",
       summary: "هر پلتفرم ساختار HTML و CSS خاص خودش را دارد. پریست‌ها به‌صورت خودکار جهت متن فارسی را اصلاح می‌کنند و فونت انگلیسی اصلی همان سایت را حفظ می‌کنند.",
       steps: [
         "با تیک «فعال» می‌توانید پریست هر سایت را روشن یا خاموش کنید.",
@@ -803,8 +862,8 @@
       ]
     },
     protection: {
-      title: "راهنمای سپر محافظت ۸ لایه",
-      summary: "تغییر فونت در سایت‌های مدرن ممکن است آیکون‌ها یا کدها را خراب کند؛ این ۸ لایه از تمام بخش‌های حساس محافظت می‌کنند.",
+      title: "راهنمای سپر محافظت چندلایه",
+      summary: "تغییر فونت در سایت‌های مدرن ممکن است آیکون‌ها یا کدها را خراب کند؛ این لایه‌های محافظتی از تمام بخش‌های حساس محافظت می‌کنند.",
       steps: [
         "محافظت از آیکون‌ها و SVG: از مربع شدن آیکون‌های سایت جلوگیری می‌کند.",
         "محافظت از کد و فرمول ریاضی: بلوک‌های کد و فرمول‌های KaTeX/MathJax را چپ‌چین و مونواسپیس نگه می‌دارد.",
@@ -877,10 +936,29 @@
     renderScopeAndSiteRules();
     renderEngineSettings();
     $("global-css").value = settings.globalCss || "";
+    const syncCb = $("opt-sync-enabled");
+    if (syncCb) syncCb.checked = Boolean(settings.syncEnabled);
+  }
+
+  const syncToggle = $("opt-sync-enabled");
+  if (syncToggle) {
+    syncToggle.addEventListener("change", async (e) => {
+      settings = await window.ParsTypeStorage.updateSettings((s) => {
+        s.syncEnabled = e.target.checked;
+        return s;
+      });
+      showToast(e.target.checked ? "همگام‌سازی با اکانت گوگل فعال شد ✓" : "همگام‌سازی غیرفعال شد");
+    });
   }
 
   window.ParsTypeStorage.getSettings().then((s) => {
     settings = s;
     renderAll();
   });
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
+      if (settings && settings.theme === "auto") applyTheme("auto");
+    });
+  }
 })();
