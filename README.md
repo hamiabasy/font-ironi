@@ -44,11 +44,7 @@
   <p>
     <a href="https://hamiabasy.github.io/font-ironi/">✨ صفحه رسمی و پیش‌نمایش زنده (GitHub Pages)</a>
     •
-    <a href="https://tarahyweb.com">🌐 وب‌سایت رسمی (tarahyweb.com)</a>
-    •
-    <a href="#-english-overview">English Overview</a>
-    •
-    <a href="#-حریم-خصوصی-privacy-policy">حریم خصوصی</a>
+    <a href="https://tarahyweb.com">🌐 وب‌سایت رسمی</a>
   </p>
 </div>
 
@@ -132,16 +128,3 @@
 - **Behdad, Ganjnameh Sans, Nika, Shahab** — محمدصالح سوزنچی (فونت‌استور)
 - **Lalezar** — برنا ایزدپناه
 - **Markazi Text, IBM Plex Sans Arabic, Noto Sans/Naskh Arabic, Readex Pro, Rubik, Alexandria, Cairo, Beiruti, Baloo Bhaijaan 2, Amiri, Scheherazade New, Harmattan, Gulzar, El Messiri, Changa, Tajawal, Almarai, Zain, Mirza** — Google Fonts / SIL OFL 1.1
-
----
-
-## 🌍 English Overview
-
-**Font ironi** is a modern, privacy-first Chrome extension (Manifest V3) for Persian & RTL typography, Smart Auto-RTL, and Stylebot-style visual CSS editing.
-
-- ✅ **41 Bundled Offline Open-Source Fonts** (Estedad default, Vazirmatn, Mikhak, Arad, Sahel, Shabnam, Gulzar Nastaliq, IBM Plex, Noto, etc.)
-- ✅ **CSP-Proof & Zero-Lag:** Lazy `FontFace ArrayBuffer` loading at `document_start` with smart `unicode-range` script isolation
-- ✅ **64 Individual Platform Presets:** Dedicated presets for AI platforms, social networks, developer tools, and popular Iranian websites while preserving native Latin fonts
-- ✅ **8-Layer Protection Engine:** Protects icons/SVGs, code blocks/editors, KaTeX/MathJax math, rich-editor inline fonts, video players, inline URLs, Persian ligatures, and sensitive inputs
-- ✅ **On-Demand Visual CSS Editor (Stylebot-style):** `Alt+Shift+S` isolated Shadow DOM inspector + Readability Mode
-- ✅ **100% Local & Offline:** Zero tracking, zero ads, zero external requests — [tarahyweb.com](https://tarahyweb.com)
