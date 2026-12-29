@@ -8,7 +8,7 @@
     "description": "Short name"
   },
   "extensionDescription": {
-    "message": "تخصيص خطوط المواقع بخط استعداد وجميع الخطوط المفتوحة المصدر بدون إنترنت، ودعم RTL ذكي لجميع المنصات الشهيرة ومحرر CSS مرئي.",
+    "message": "تغيير خطوط المواقع بخط استعداد وخطوط مفتوحة المصدر، RTL ذكي للمنصات الشهيرة، حماية متعددة الطبقات ومحرر CSS مرئي.",
     "description": "Extension description in Arabic"
   }
 }
