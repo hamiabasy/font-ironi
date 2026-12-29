@@ -2,12 +2,19 @@
   <img src="store-assets/icon512.png" alt="Font ironi" width="112" height="112" />
   <h1>Font ironi (فونت ایرونی)</h1>
   <p><strong>تغییر فونت فارسی وب‌سایت‌ها با فونت پیش‌فرض استعداد و ۴۱ فونت آزاد آفلاین، RTL هوشمند برای ۶۴ پلتفرم، محافظت ۸ لایه و ویرایشگر بصری CSS</strong></p>
+  <p><strong>فونت ایرونی را برای مرورگر خود دریافت کنید:</strong></p>
   <p>
     <a href="https://chromewebstore.google.com/">
-      <img src="https://img.shields.io/badge/Chrome%20Web%20Store-نصب%20از%20استور%20کروم-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="نصب از Chrome Web Store" />
+      <img src="https://img.shields.io/badge/Google%20Chrome-نصب%20برای%20کروم-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="نصب برای Google Chrome" />
     </a>
+    <a href="https://chromewebstore.google.com/">
+      <img src="https://img.shields.io/badge/Microsoft%20Edge-نصب%20برای%20اج-059669?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="نصب برای Microsoft Edge" />
+    </a>
+    <img src="https://img.shields.io/badge/Firefox-بزودی...-64748b?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Firefox بزودی" />
+    <img src="https://img.shields.io/badge/Safari-بزودی...-64748b?style=for-the-badge&logo=safari&logoColor=white" alt="Safari بزودی" />
+    <img src="https://img.shields.io/badge/Opera-بزودی...-64748b?style=for-the-badge&logo=opera&logoColor=white" alt="Opera بزودی" />
   </p>
-  <p><em>✅ قابل نصب و اجرا روی <strong>Google Chrome</strong>، <strong>Microsoft Edge</strong>، <strong>Brave</strong>، <strong>Opera</strong>، <strong>Vivaldi</strong> و تمامی مرورگرهای مبتنی بر <strong>Chromium</strong></em></p>
+  <p><em>✅ قابل نصب و اجرا روی <strong>Google Chrome</strong>، <strong>Microsoft Edge</strong> و تمامی مرورگرهای مبتنی بر <strong>Chromium</strong></em></p>
   <p>
     <a href="https://tarahyweb.com">🌐 وب‌سایت رسمی (tarahyweb.com)</a>
     •
