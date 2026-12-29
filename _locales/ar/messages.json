@@ -1,0 +1,46 @@
+{
+  "extensionName": {
+    "message": "Font ironi",
+    "description": "Extension name in Arabic"
+  },
+  "extensionShortName": {
+    "message": "Font ironi",
+    "description": "Short name"
+  },
+  "extensionDescription": {
+    "message": "تخصيص خطوط المواقع بخط استعداد و٤١ خطاً مفتوح المصدر بدون إنترنت، ودعم RTL ذكي لـ ٦٤ منصة ومحرر CSS مرئي.",
+    "description": "Extension description in Arabic"
+  },
+  "commandToggleStylebot": {
+    "message": "فتح/إغلاق محرر CSS المرئي",
+    "description": "Shortcut for Stylebot visual editor"
+  },
+  "commandToggleSite": {
+    "message": "تفعيل/إيقاف Font ironi لهذا الموقع",
+    "description": "Shortcut for toggling current site"
+  },
+  "commandCycleRtl": {
+    "message": "تبديل وضع اتجاه النص (RTL)",
+    "description": "Shortcut for cycling RTL mode"
+  },
+  "contextMenuTitle": {
+    "message": "Font ironi",
+    "description": "Root context menu title"
+  },
+  "contextMenuToggleSite": {
+    "message": "تفعيل/إيقاف لهذا الموقع",
+    "description": "Toggle current site from context menu"
+  },
+  "contextMenuStylebot": {
+    "message": "فتح محرر CSS المرئي",
+    "description": "Open Stylebot overlay"
+  },
+  "contextMenuCycleRtl": {
+    "message": "تبديل وضع RTL",
+    "description": "Cycle RTL mode"
+  },
+  "contextMenuOpenStudio": {
+    "message": "فتح الإعدادات الكاملة",
+    "description": "Open options studio"
+  }
+}

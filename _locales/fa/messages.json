@@ -1,0 +1,46 @@
+{
+  "extensionName": {
+    "message": "Font ironi",
+    "description": "Extension name in Persian"
+  },
+  "extensionShortName": {
+    "message": "Font ironi",
+    "description": "Short name"
+  },
+  "extensionDescription": {
+    "message": "تغییر فونت فارسی وب‌سایت‌ها با فونت پیش‌فرض استعداد و ۴۱ فونت آزاد آفلاین، RTL هوشمند برای ۶۴ پلتفرم، محافظت ۸ لایه و ویرایشگر بصری CSS.",
+    "description": "Extension description in Persian"
+  },
+  "commandToggleStylebot": {
+    "message": "باز یا بسته کردن ویرایشگر بصری CSS (Stylebot)",
+    "description": "Shortcut for Stylebot visual editor"
+  },
+  "commandToggleSite": {
+    "message": "فعال یا غیرفعال کردن Font ironi روی سایت فعلی",
+    "description": "Shortcut for toggling current site"
+  },
+  "commandCycleRtl": {
+    "message": "تغییر حالت RTL هوشمند روی سایت فعلی",
+    "description": "Shortcut for cycling RTL mode"
+  },
+  "contextMenuTitle": {
+    "message": "Font ironi (فونت ایرونی)",
+    "description": "Root context menu title"
+  },
+  "contextMenuToggleSite": {
+    "message": "فعال/غیرفعال روی این سایت",
+    "description": "Toggle current site from context menu"
+  },
+  "contextMenuStylebot": {
+    "message": "باز کردن ویرایشگر بصری CSS",
+    "description": "Open Stylebot overlay"
+  },
+  "contextMenuCycleRtl": {
+    "message": "تغییر حالت جهت متن (RTL)",
+    "description": "Cycle RTL mode"
+  },
+  "contextMenuOpenStudio": {
+    "message": "باز کردن تنظیمات کامل",
+    "description": "Open options studio"
+  }
+}

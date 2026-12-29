@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font ironi | فونت ایرونی</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icon48.png" alt="Font ironi" style="padding:0;object-fit:cover;">
+        <div>
+          <div class="brand-row">
+            <h1>Font ironi</h1>
+            <span class="ver-tag">v1.0</span>
+          </div>
+          <span class="subtitle">فونت ایرونی • <a href="https://tarahyweb.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">tarahyweb.com</a></span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button id="compare-btn" class="icon-btn" type="button" title="نگه دارید برای مقایسه قبل و بعد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button id="header-options-btn" class="icon-btn" type="button" title="باز کردن تنظیمات کامل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        </button>
+        <button id="theme-toggle" class="icon-btn" type="button" title="تغییر تم تاریک و روشن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <label class="switch" title="روشن/خاموش کردن کل اکستنشن">
+          <input type="checkbox" id="master-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Active Tab Card -->
+    <section class="site-banner" id="site-banner">
+      <div class="site-info">
+        <div class="site-dot" id="site-dot"></div>
+        <div class="site-meta">
+          <div class="site-host" id="site-host">در حال بررسی تب...</div>
+          <div class="site-sub" id="site-sub">پروفایل فعال</div>
+        </div>
+      </div>
+      <button id="site-toggle-btn" class="pill-btn active" type="button">✓ فعال در این سایت</button>
+    </section>
+
+    <!-- Detected Curated Site Preset Banner -->
+    <section class="preset-banner hidden" id="preset-banner">
+      <div class="preset-left">
+        <span class="preset-icon" id="preset-icon">🤖</span>
+        <div>
+          <div class="preset-title" id="preset-title">پریست اختصاصی</div>
+          <div class="preset-desc">CSS و RTL بومی و بهینه برای این سایت</div>
+        </div>
+      </div>
+      <label class="switch small">
+        <input type="checkbox" id="preset-toggle" checked>
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <!-- Scope Tabs -->
+    <div class="scope-tabs" id="scope-tabs">
+      <button type="button" class="scope-tab active" data-scope="site" id="scope-site-btn">تنظیمات این سایت</button>
+      <button type="button" class="scope-tab" data-scope="global" id="scope-global-btn">تنظیمات سراسری</button>
+    </div>
+
+    <!-- Main Controls -->
+    <main class="controls" id="main-controls">
+      <!-- Quick Typography Moods -->
+      <section class="moods-bar" id="moods-bar" aria-label="حالت‌های آماده تایپوگرافی">
+        <button type="button" class="mood-chip" data-mood="ai" title="استعداد + RTL هوشمند + محافظت کد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+          <span>هوش مصنوعی</span>
+        </button>
+        <button type="button" class="mood-chip" data-mood="reading" title="صمیم + سایز ۱۰۵٪ + فاصله خط ۱.۹۵">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span>مطالعه‌گر</span>
+        </button>
+        <button type="button" class="mood-chip" data-mood="social" title="شبنم + اعداد فارسی + فاصله خط ۱.۷۵">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>اجتماعی</span>
+        </button>
+        <button type="button" class="mood-chip" data-mood="dev" title="آی‌بی‌ام پلکس + حفظ ۱۰۰٪ انگلیسی و کد">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>برنامه‌نویس</span>
+        </button>
+      </section>
+
+      <!-- Font Picker -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-label">
+            <svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            فونت فارسی
+          </span>
+          <span class="badge" id="active-font-badge">استعداد</span>
+        </div>
+        <input type="search" id="font-search" class="search-input" placeholder="جستجو در ۴۱ فونت آزاد، آپلودی و سیستم...">
+        <div class="font-list" id="font-list" role="listbox" aria-label="انتخاب فونت"></div>
+      </section>
+
+      <!-- Smart RTL Control -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-label">
+            <svg class="inline-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+            جهت متن (RTL هوشمند)
+          </span>
+          <span class="hint-mini">محافظت ۸ لایه فعال</span>
+        </div>
+        <div class="segmented" id="rtl-segmented">
+          <button type="button" data-rtl="smart">هوشمند</button>
+          <button type="button" data-rtl="rtl">RTL</button>
+          <button type="button" data-rtl="ltr">LTR</button>
+          <button type="button" data-rtl="off">خاموش</button>
+        </div>
+      </section>
+
+      <!-- Fine Typography Controls -->
+      <section class="card">
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>مقیاس اندازه فونت</span>
+            <strong id="scale-val">100%</strong>
+          </div>
+          <input type="range" id="font-scale" min="85" max="135" step="5" value="100">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>فاصله خطوط (Line Height)</span>
+            <strong id="lh-val">خودکار</strong>
+          </div>
+          <input type="range" id="line-height" min="0" max="2.3" step="0.1" value="0">
+        </div>
+        <div class="quick-toggles">
+          <label class="chip-check">
+            <input type="checkbox" id="farsi-digits">
+            <span>اعداد فارسی (۱۲۳)</span>
+          </label>
+          <label class="chip-check">
+            <input type="checkbox" id="persian-only" checked>
+            <span>فقط فارسی (حفظ انگلیسی)</span>
+          </label>
+          <label class="chip-check full-span">
+            <input type="checkbox" id="readability-toggle">
+            <span>حالت خوانایی متمرکز مقاله (Readability)</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Action Footer -->
+    <footer class="footer">
+      <button id="open-stylebot" class="btn-primary" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>ویرایشگر بصری CSS (Stylebot)</span>
+      </button>
+      <div class="footer-row">
+        <button id="reset-site" class="btn-ghost" type="button" title="بازنشانی تنظیمات این سایت به پیش‌فرض">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>بازنشانی</span>
+        </button>
+        <button id="open-options" class="btn-secondary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>استودیو تنظیمات و ۴۱ فونت</span>
+        </button>
+      </div>
+
+      <!-- Friendly Chrome Web Store Rating Strip -->
+      <div class="review-strip" id="review-strip">
+        <div class="review-copy">
+          <span class="review-text">اگر <strong>Font ironi</strong> براتون مفیده، با یک امتیاز و نظر خوب در استور کروم کلی به ما انرژی می‌دید 💚</span>
+          <a id="rate-link" class="rate-cta" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>ثبت امتیاز</span>
+          </a>
+        </div>
+        <button id="dismiss-review" class="review-close" type="button" title="بستن">×</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="src/font-catalog.js"></script>
+  <script src="src/site-presets.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font ironi | استودیو فونت فارسی، RTL و CSS</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="studio">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img class="brand-logo" src="icon48.png" alt="Font ironi" style="padding:0;object-fit:cover;">
+        <div>
+          <h1>Font ironi</h1>
+          <span class="ver-badge">نسخه ۱.۰.۰ • <a href="https://tarahyweb.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">tarahyweb.com</a></span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="بخش‌های استودیو">
+        <button class="nav-item active" data-section="gallery" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          <span>گالری فونت‌ها</span>
+        </button>
+        <button class="nav-item" data-section="custom-fonts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>فونت آپلودی و سیستم</span>
+        </button>
+        <button class="nav-item" data-section="presets" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+          <span>پریست پلتفرم‌ها</span>
+        </button>
+        <button class="nav-item" data-section="sites" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>سایت‌ها و Stylebot</span>
+        </button>
+        <button class="nav-item" data-section="engine" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>محافظت ۸ لایه و RTL</span>
+        </button>
+        <button class="nav-item" data-section="advanced" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>CSS سراسری و بکاپ</span>
+        </button>
+      </nav>
+
+      <!-- Warm Chrome Web Store Review Box -->
+      <div class="sidebar-review">
+        <p>از <strong>Font ironi</strong> خوشتان آمد؟ با ثبت ۵ ستاره و یک نظر خوب در استور کروم کلی به ما انگیزه می‌دهید 💚</p>
+        <a id="sidebar-rate-link" class="review-btn" href="https://chromewebstore.google.com/" target="_blank" rel="noopener">
+          <span>★★★★★</span>
+          <span>ثبت امتیاز در استور کروم</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-pill">
+          <span>فونت فعال:</span>
+          <strong id="sidebar-active-font">استعداد</strong>
+        </div>
+        <div class="side-actions">
+          <button id="theme-btn" class="theme-switch" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>تم</span>
+          </button>
+          <button id="sidebar-reset-btn" class="theme-switch" type="button" title="بازگشت همه تنظیمات به پیش‌فرض">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>ریست</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main">
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <!-- 1. FONT GALLERY -->
+      <section class="panel active" id="sec-gallery">
+        <header class="page-head">
+          <div>
+            <h2>گالری کامل فونت‌های آزاد فارسی</h2>
+            <p>۴۱ خانواده فونت آزاد (SIL OFL) با فونت پیش‌فرض استعداد، کاملاً آفلاین، فوق‌سریع و بدون کوچک‌ترین فشار روی کروم.</p>
+          </div>
+          <div class="head-badge">⚡ لود ضد CSP با ArrayBuffer</div>
+          <button type="button" class="help-btn" data-help="gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>توضیحات</span>
+          </button>
+        </header>
+
+        <div class="card playground-card">
+          <div class="playground-row">
+            <input type="text" id="preview-text" class="text-field" value="فونت ایرونی — تایپوگرافی مدرن و خوانای فارسی روی وب؛ Mixed English & 1234567890" placeholder="متن دلخواه خود را برای پیش‌نمایش زنده تمام فونت‌ها بنویسید...">
+          </div>
+          <div class="playground-controls">
+            <label class="inline-range">
+              <span>اندازه: <strong id="pv-size-val">18px</strong></span>
+              <input type="range" id="pv-size" min="13" max="30" value="18">
+            </label>
+            <label class="inline-range">
+              <span>ضخامت: <strong id="pv-weight-val">400</strong></span>
+              <input type="range" id="pv-weight" min="200" max="900" step="100" value="400">
+            </label>
+            <input type="search" id="gallery-search" class="text-field compact" placeholder="جستجوی نام فونت یا طراح...">
+          </div>
+          <div class="filter-pills" id="category-pills"></div>
+        </div>
+
+        <div class="font-grid" id="font-grid"></div>
+      </section>
+
+      <!-- 2. CUSTOM UPLOAD & SYSTEM FONTS -->
+      <section class="panel" id="sec-custom-fonts">
+        <header class="page-head">
+          <div>
+            <h2>آپلود فونت دلخواه و فونت‌های سیستم</h2>
+            <p>فایل فونت‌های شخصی خود (WOFF2 / WOFF / TTF / OTF) را آپلود کنید تا به‌صورت آفلاین و بدون محدودیت CSP روی همه سایت‌ها اجرا شوند.</p>
+          </div>
+          <button type="button" class="help-btn" data-help="custom-fonts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>توضیحات</span>
+          </button>
+        </header>
+
+        <div class="card upload-zone" id="upload-zone">
+          <div class="upload-ico">📁</div>
+          <h3>فایل فونت را اینجا رها کنید یا کلیک کنید</h3>
+          <p>پشتیبانی از فرمت‌های WOFF2 (پیشنهادی)، WOFF، TTF و OTF — ذخیره مستقیم در IndexedDB مرورگر</p>
+          <input type="file" id="font-file-input" accept=".woff2,.woff,.ttf,.otf" multiple hidden>
+          <button type="button" id="pick-font-file" class="btn-primary">انتخاب فایل فونت از سیستم</button>
+        </div>
+
+        <div class="card">
+          <div class="section-bar">
+            <h3>فونت‌های آپلودشده شما</h3>
+            <span class="muted" id="custom-count">0 فونت</span>
+          </div>
+          <div id="custom-fonts-list" class="list-stack"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-bar">
+            <div>
+              <h3>استفاده از فونت نصب‌شده روی سیستم‌عامل</h3>
+              <p class="muted">مثلاً فونت‌هایی که روی ویندوز یا مک نصب کرده‌اید (مثل Tahoma، Segoe UI، IRANSansX، Yekan Bakh و...)</p>
+            </div>
+            <button type="button" id="scan-system-fonts" class="btn-secondary">اسکن فوری فونت‌های سیستم</button>
+          </div>
+          <div class="inline-form">
+            <input type="text" id="system-font-input" class="text-field" dir="ltr" placeholder="مثلاً IRANSansX یا Segoe UI">
+            <button type="button" id="apply-system-font" class="btn-primary">تنظیم به‌عنوان فونت پیش‌فرض</button>
+          </div>
+          <div id="system-fonts-chips" class="chips-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 3. SITE PRESETS -->
+      <section class="panel" id="sec-presets">
+        <header class="page-head">
+          <div>
+            <h2>پریست پلتفرم‌ها و سایت‌های پربازدید</h2>
+            <p>تنظیمات دقیق CSS، RTL هوشمند و حفظ فونت انگلیسی بومی برای ۳۸ پلتفرم جهانی و ۱۷ گروه از پربازدیدترین سایت‌های ایرانی (آپارات، دیجی‌کالا، دیوار، ترب، زومیت، سافت۹۸، نی‌نی‌سایت و...).</p>
+          </div>
+          <button type="button" class="help-btn" data-help="presets">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>توضیحات</span>
+          </button>
+        </header>
+        <div class="filter-pills" id="preset-category-pills"></div>
+        <div class="presets-grid" id="presets-grid"></div>
+      </section>
+
+      <!-- 4. SITE RULES & STYLEBOT -->
+      <section class="panel" id="sec-sites">
+        <header class="page-head">
+          <div>
+            <h2>مدیریت وب‌سایت‌ها و قوانین Stylebot</h2>
+            <p>به‌صورت پیش‌فرض فقط سایت‌های معروف فعال هستند و هر سایت دیگری را می‌توانید از پاپ‌آپ، منوی راست‌کلیک یا همین صفحه اضافه کنید.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>محدوده فعالیت سراسری</h3>
+            <button type="button" class="help-btn" data-help="scope">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="scopeMode" value="only-included">
+              <div>
+                <strong>فقط وب‌سایت‌های لیست مجاز (پیش‌فرض)</strong>
+                <span>اکستنشن به‌صورت پیش‌فرض فقط روی سایت‌های معروف و پربازدید (و سایت‌هایی که خودتان تیک بزنید) اجرا می‌شود.</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="scopeMode" value="all-except-excluded">
+              <div>
+                <strong>همه وب‌سایت‌ها (به‌جز لیست استثنا)</strong>
+                <span>فونت به‌صورت هوشمند روی متن فارسی همه سایت‌ها اعمال می‌شود، مگر دامنه‌هایی که مستثنا کنید.</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-2" style="margin-top: 14px;">
+            <div>
+              <label class="field-label" for="excluded-domains">لیست استثنا (هر دامنه در یک خط)</label>
+              <textarea id="excluded-domains" class="code-field" rows="5" placeholder="example.com&#10;localhost"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="included-domains">لیست مجاز (در حالت «فقط لیست مجاز»)</label>
+              <textarea id="included-domains" class="code-field" rows="5" placeholder="chatgpt.com&#10;youtube.com&#10;x.com"></textarea>
+            </div>
+          </div>
+          <div class="bar-end">
+            <button type="button" id="save-scope-btn" class="btn-primary">ذخیره محدوده دامنه‌ها</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-bar">
+            <div>
+              <h3>پروفایل‌های اختصاصی سایت‌ها و قوانین Stylebot</h3>
+              <p class="muted">تنظیمات فونت، جهت متن و CSS ذخیره‌شده برای هر سایت را اینجا مدیریت یا جدید اضافه کنید.</p>
+            </div>
+          </div>
+          <div class="inline-form">
+            <input type="text" id="new-site-domain" class="text-field" dir="ltr" placeholder="دامنه جدید اضافه کنید؛ مثلاً: digikala.com یا virgul.io">
+            <button type="button" id="add-site-rule-btn" class="btn-primary">+ افزودن پروفایل سایت</button>
+          </div>
+          <div id="site-rules-list" class="list-stack" style="margin-top: 14px;"></div>
+        </div>
+      </section>
+
+      <!-- 5. PROTECTION & TYPOGRAPHY ENGINE -->
+      <section class="panel" id="sec-engine">
+        <header class="page-head">
+          <div>
+            <h2>محافظت ۸ لایه، تایپوگرافی و RTL هوشمند</h2>
+            <p>کنترل کامل روی محافظت از آیکون‌ها، کدها، فرمول‌های ریاضی، پلیرهای ویدیو، فونت‌های درون‌خطی و حریم خصوصی.</p>
+          </div>
+        </header>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>محدوده یونیکد (کلید سرعت بالا و حفظ فونت انگلیسی)</h3>
+            <button type="button" class="help-btn" data-help="unicode">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="unicodeMode" value="persian-only">
+              <div>
+                <strong>فقط حروف فارسی و عربی (پیشنهادی ⚡)</strong>
+                <span>مرورگر تنها زمانی فونت فارسی را فعال می‌کند که متن فارسی در صفحه باشد. متن انگلیسی، کد و آیکون‌ها کاملاً دست‌نخورده می‌مانند.</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="unicodeMode" value="persian-digits">
+              <div>
+                <strong>فارسی + اعداد (0-9)</strong>
+                <span>علاوه بر حروف فارسی، اعداد هم با فونت فارسی انتخابی رندر می‌شوند.</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="unicodeMode" value="all">
+              <div>
+                <strong>کل متن صفحه (فارسی و انگلیسی)</strong>
+                <span>فونت انتخاب‌شده هم روی فارسی و هم روی انگلیسی اعمال می‌شود.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>سپر محافظت ۸ لایه و سازگاری کامل</h3>
+            <button type="button" class="help-btn" data-help="protection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <div class="toggles-grid">
+            <label class="toggle-tile">
+              <div>
+                <strong>۱. محافظت از آیکون‌فونت‌ها و SVG</strong>
+                <span>جلوگیری از مربع شدن آیکون‌های FontAwesome، Material Icons، Bootstrap، Codicons و mat-icon.</span>
+              </div>
+              <input type="checkbox" id="opt-protect-icons">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۲. محافظت از بلوک‌های کد و ادیتورها</strong>
+                <span>چپ‌چین و مونواسپیس ماندن pre/code، Monaco، CodeMirror، Highlight.js و Prism.</span>
+              </div>
+              <input type="checkbox" id="opt-protect-code">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۳. محافظت از فرمول‌های ریاضی (KaTeX & MathJax)</strong>
+                <span>جلوگیری از به‌هم‌ریختگی فرمول‌های ریاضی در ChatGPT، Claude، Gemini و ویکی‌پدیا.</span>
+              </div>
+              <input type="checkbox" id="opt-protect-math">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۴. احترام به فونت‌های درون‌خطی ادیتورها</strong>
+                <span>حفظ فونت المان‌هایی که در ویرایشگرهای غنی (Docs، Notion، Gmail) به‌صورت دستی تنظیم شده‌اند.</span>
+              </div>
+              <input type="checkbox" id="opt-respect-inline">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۵. محافظت از پلیرهای ویدیو و کنترلرها</strong>
+                <span>چپ‌چین و سالم ماندن دکمه‌ها و زمان‌سنج YouTube، Video.js و Plyr.</span>
+              </div>
+              <input type="checkbox" id="opt-protect-media">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۶. محافظت از لینک‌ها و کدهای میان متن فارسی</strong>
+                <span>ایزوله‌سازی چپ‌به‌راست URLها، ایمیل‌ها و کدهای inline داخل پاراگراف فارسی.</span>
+              </div>
+              <input type="checkbox" id="opt-protect-urls">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۷. اصلاح خودکار اتصال حروف فارسی</strong>
+                <span>صفر کردن letter-spacing اشتباه سایت‌ها تا حروف فارسی از هم جدا نشوند.</span>
+              </div>
+              <input type="checkbox" id="opt-fix-ligatures">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>۸. محافظت از فیلدهای حساس (حریم خصوصی)</strong>
+                <span>عدم بررسی فیلدهای رمز عبور، کارت بانکی (cc-*)، CVV و کد یک‌بارمصرف (OTP).</span>
+              </div>
+              <input type="checkbox" id="opt-rtl-privacy">
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>تنظیمات ظریف تایپوگرافی و ظاهر</h3>
+            <button type="button" class="help-btn" data-help="typography">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <div class="toggles-grid" style="margin-bottom: 14px;">
+            <label class="toggle-tile">
+              <div>
+                <strong>اعداد فارسی خودکار (FD / ss01)</strong>
+                <span>در فونت‌های پشتیبانی‌شده (استعداد، وزیرمتن، میخک) نسخه اعداد فارسی فعال می‌شود.</span>
+              </div>
+              <input type="checkbox" id="opt-farsi-digits">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>رندر نرم و شفاف (Antialiased)</strong>
+                <span>اعمال font-smoothing و optimizeLegibility برای وضوح بیشتر متن.</span>
+              </div>
+              <input type="checkbox" id="opt-smooth">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>رنگ انتخاب متن سبز زمردی (::selection)</strong>
+                <span>هایلایت سبز ملایم و زیبا هنگام انتخاب متن در وب‌سایت‌ها.</span>
+              </div>
+              <input type="checkbox" id="opt-selection-accent">
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>جهت‌دهی خودکار فیلدهای تایپ (dir="auto")</strong>
+                <span>راست‌چین هوشمند کادرهای چت، کامنت و جستجو هنگام تایپ فارسی.</span>
+              </div>
+              <input type="checkbox" id="opt-rtl-inputs">
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <label class="field-label" for="opt-latin-font">فونت مکمل انگلیسی (اختیاری)</label>
+              <input type="text" id="opt-latin-font" class="text-field" dir="ltr" placeholder="مثلاً Inter یا Segoe UI">
+            </div>
+            <div>
+              <label class="field-label" for="opt-code-font">فونت اختصاصی کدها (اختیاری)</label>
+              <input type="text" id="opt-code-font" class="text-field" dir="ltr" placeholder="مثلاً JetBrains Mono">
+            </div>
+            <div>
+              <label class="field-label" for="opt-weight-override">ضخامت اجباری متن</label>
+              <select id="opt-weight-override" class="text-field">
+                <option value="0">پیش‌فرض سایت (پیشنهادی)</option>
+                <option value="300">نازک (300)</option>
+                <option value="400">عادی (400)</option>
+                <option value="500">متوسط (500)</option>
+                <option value="600">نیمه‌ضخیم (600)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 12px;">
+            <div>
+              <label class="field-label" for="opt-rtl-mode">حالت پیش‌فرض RTL</label>
+              <select id="opt-rtl-mode" class="text-field">
+                <option value="smart">هوشمند (تشخیص خودکار فارسی و چپ‌چین ماندن انگلیسی)</option>
+                <option value="rtl">راست‌به‌چپ کامل (RTL)</option>
+                <option value="ltr">چپ‌به‌راست کامل (LTR)</option>
+                <option value="off">خاموش</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="opt-text-align">تراز پاراگراف‌های فارسی</label>
+              <select id="opt-text-align" class="text-field">
+                <option value="">پیش‌فرض سایت</option>
+                <option value="right">راست‌چین (Right)</option>
+                <option value="justify">تراز دوطرفه کتابی (Justify)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 12px;">
+            <div>
+              <label class="field-label">مقیاس اندازه سراسری: <strong id="opt-scale-val">100%</strong></label>
+              <input type="range" id="opt-scale" min="85" max="135" step="5" value="100">
+            </div>
+            <div>
+              <label class="field-label">فاصله خطوط سراسری: <strong id="opt-lh-val">خودکار</strong></label>
+              <input type="range" id="opt-lh" min="0" max="2.3" step="0.1" value="0">
+            </div>
+            <div>
+              <label class="field-label">فاصله بین کلمات: <strong id="opt-ws-val">0px</strong></label>
+              <input type="range" id="opt-ws" min="-1" max="5" step="0.5" value="0">
+            </div>
+            <div>
+              <label class="field-label">شفافیت و ضخامت لبه متن (Text Stroke): <strong id="opt-stroke-val">0px</strong></label>
+              <input type="range" id="opt-stroke" min="0" max="0.5" step="0.05" value="0">
+            </div>
+          </div>
+
+          <div class="bar-end">
+            <button type="button" id="save-engine-btn" class="btn-primary">ذخیره تنظیمات موتور و محافظت</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GLOBAL CSS, SHORTCUTS & BACKUP -->
+      <section class="panel" id="sec-advanced">
+        <header class="page-head">
+          <div>
+            <h2>CSS سراسری، میانبرها و پشتیبان‌گیری</h2>
+            <p>کد CSS دلخواهی بنویسید که روی همه سایت‌های فعال اعمال شود، یا از تنظیمات خود بکاپ بگیرید.</p>
+          </div>
+        </header>
+
+        <div class="card review-hero">
+          <div>
+            <h3>حمایت از Font ironi در استور کروم 💚</h3>
+            <p class="muted">این اکستنشن کاملاً رایگان، بدون تبلیغ و آفلاین است. اگر تجربه خوبی با آن دارید، ثبت یک امتیاز ۵ ستاره و چند کلمه نظر در Chrome Web Store بهترین هدیه به ماست.</p>
+          </div>
+          <a id="advanced-rate-link" class="btn-primary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener" style="text-decoration:none">
+            <span>★★★★★</span>
+            <span>ثبت ستاره و نظر در استور گوگل</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>کد CSS سراسری (Global Custom CSS)</h3>
+            <button type="button" class="help-btn" data-help="global-css">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <textarea id="global-css" class="code-field" rows="8" spellcheck="false" placeholder="/* مثال:\na:hover {\n  text-decoration-color: #10b981;\n}\n*/"></textarea>
+          <div class="bar-end">
+            <button type="button" id="save-global-css-btn" class="btn-primary">ذخیره CSS سراسری</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>کلیدهای میانبر سریع</h3>
+          <div class="shortcuts-grid">
+            <div class="shortcut-item"><span>ویرایشگر بصری CSS (Stylebot)</span><kbd>Alt + Shift + S</kbd></div>
+            <div class="shortcut-item"><span>فعال/غیرفعال کردن روی سایت فعلی</span><kbd>Alt + Shift + F</kbd></div>
+            <div class="shortcut-item"><span>تغییر حالت RTL روی سایت فعلی</span><kbd>Alt + Shift + R</kbd></div>
+          </div>
+          <p class="muted" style="margin-top:8px;">می‌توانید کلیدها را در آدرس <code>chrome://extensions/shortcuts</code> شخصی‌سازی کنید.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>پشتیبان‌گیری، بازیابی و بازگشت به پیش‌فرض</h3>
+            <button type="button" class="help-btn" data-help="backup">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>توضیحات</span>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="export-btn" class="btn-secondary">خروجی بکاپ (JSON)</button>
+            <button type="button" id="import-btn" class="btn-secondary">بازیابی از بکاپ (JSON)</button>
+            <input type="file" id="import-file" accept=".json" hidden>
+            <button type="button" id="clear-cache-btn" class="btn-secondary">پاکسازی کش رم فونت</button>
+            <button type="button" id="factory-reset-btn" class="btn-danger">بازگشت کامل به تنظیمات پیش‌فرض</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal-backdrop" class="help-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="help-modal">
+      <div class="help-modal-head">
+        <h3 id="help-modal-title">راهنما</h3>
+        <button type="button" id="help-modal-close" class="help-close" title="بستن">×</button>
+      </div>
+      <div id="help-modal-body" class="help-section"></div>
+    </div>
+  </div>
+
+  <script src="src/font-catalog.js"></script>
+  <script src="src/site-presets.js"></script>
+  <script src="src/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
