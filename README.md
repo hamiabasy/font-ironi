@@ -3,6 +3,12 @@
   <h1>Font ironi (فونت ایرونی)</h1>
   <p><strong>تغییر فونت فارسی وب‌سایت‌ها با فونت پیش‌فرض استعداد و ۴۱ فونت آزاد آفلاین، RTL هوشمند برای ۶۴ پلتفرم، محافظت ۸ لایه و ویرایشگر بصری CSS</strong></p>
   <p>
+    <a href="https://chromewebstore.google.com/">
+      <img src="https://img.shields.io/badge/Chrome%20Web%20Store-نصب%20از%20استور%20کروم-10b981?style=for-the-badge&logo=googlechrome&logoColor=white" alt="نصب از Chrome Web Store" />
+    </a>
+  </p>
+  <p><em>✅ قابل نصب و اجرا روی <strong>Google Chrome</strong>، <strong>Microsoft Edge</strong>، <strong>Brave</strong>، <strong>Opera</strong>، <strong>Vivaldi</strong> و تمامی مرورگرهای مبتنی بر <strong>Chromium</strong></em></p>
+  <p>
     <a href="https://tarahyweb.com">🌐 وب‌سایت رسمی (tarahyweb.com)</a>
     •
     <a href="#-english-overview">English Overview</a>
@@ -69,20 +75,6 @@
   - 📖 حالت خوانایی متمرکز (Readability Mode)
   - 🔢 اعداد فارسی خودکار (`FD / ss01`)، تنظیم سایز فونت، فاصله خطوط، فاصله کلمات، ضخامت لبه متن (`Text Stroke`)، تراز دوطرفه کتابی و هایلایت انتخاب متن سبز زمردی
   - 🌗 تم تاریک و روشن، منوی راست‌کلیک، کلیدهای میانبر (`Alt+Shift+S/F/R`)، راهنمای داخلی برای هر آپشن و خروجی/بازیابی بکاپ JSON
-
----
-
-## 🚀 نصب دستی (Developer Mode)
-
-1. فایل فشرده آخرین نسخه را از بخش **Releases** دانلود و اکسترکت کنید (یا ریپو را کلون کنید).
-2. در کروم به آدرس `chrome://extensions` بروید و **Developer mode** را فعال کنید.
-3. روی **Load unpacked** کلیک کرده و پوشه اکستنشن را انتخاب کنید.
-
-### ساخت پکیج آماده انتشار در Chrome Web Store
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\package-release.ps1
-```
 
 ---
 
