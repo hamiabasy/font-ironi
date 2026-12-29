@@ -635,6 +635,31 @@
     </div>
   </section>
 
+  <!-- Share & Rate Section -->
+  <section class="section" id="share">
+    <div class="container">
+      <div class="privacy-box" style="grid-template-columns:1fr;text-align:center;">
+        <div>
+          <h2 style="margin:0 0 8px;font-size:26px;font-weight:900;">💚 اگر خوشتون اومد، امتیاز بدید و به دوستاتون معرفی کنید!</h2>
+          <p style="margin:0 auto 20px;max-width:680px;color:var(--muted);">
+            <strong>Font ironi</strong> کاملاً رایگان و بدون تبلیغ ساخته شده؛ با ثبت ۵ ستاره در استور کروم و اشتراک‌گذاری با دوستانتان، کلی به ما انرژی می‌دید تا بهترش کنیم.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px;">
+            <a class="btn-sm-primary" href="https://chromewebstore.google.com/" target="_blank" rel="noopener" style="height:42px;padding:0 20px;font-size:13.5px;">
+              <span>★★★★★</span>
+              <span>ثبت امتیاز در استور کروم</span>
+            </a>
+            <a class="tab-btn" href="https://t.me/share/url?url=https%3A%2F%2Fhamiabasy.github.io%2Ffont-ironi%2F&text=%D9%81%D9%88%D9%86%D8%AA%20%D8%A7%DB%8C%D8%B1%D9%88%D9%86%DB%8C%20(Font%20ironi)%20%E2%80%94%20%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A7%DA%A9%D8%B3%D8%AA%D9%86%D8%B4%D9%86%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%81%D9%88%D9%86%D8%AA%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D9%88%20RTL%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%20%D8%A8%D8%B1%D8%A7%DB%8C%20ChatGPT%20%D9%88%20%D9%88%D8%A8" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;">✈️ تلگرام</a>
+            <a class="tab-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fhamiabasy.github.io%2Ffont-ironi%2F&text=Font%20ironi%20%E2%80%94%20%D8%A8%D9%87%D8%AA%D8%B1%DB%8C%D9%86%20%D8%A7%DA%A9%D8%B3%D8%AA%D9%86%D8%B4%D9%86%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%81%D9%88%D9%86%D8%AA%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D9%88%20RTL%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%20%D8%A8%D8%B1%D8%A7%DB%8C%20ChatGPT%20%D9%88%20%DB%B6%DB%B4%20%D9%BE%D9%84%D8%AA%D9%81%D8%B1%D9%85" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;">𝕏 توییتر / X</a>
+            <a class="tab-btn" href="https://api.whatsapp.com/send?text=Font%20ironi%20(%D9%81%D9%88%D9%86%D8%AA%20%D8%A7%DB%8C%D8%B1%D9%88%D9%86%DB%8C)%20%E2%80%94%20%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1%20%D9%81%D9%88%D9%86%D8%AA%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D9%88%20RTL%20%D9%87%D9%88%D8%B4%D9%85%D9%86%D8%AF%20https%3A%2F%2Fhamiabasy.github.io%2Ffont-ironi%2F" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;">💬 واتساپ</a>
+            <a class="tab-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhamiabasy.github.io%2Ffont-ironi%2F" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;">💼 لینکدین</a>
+            <button id="copy-share-btn" class="tab-btn" type="button" style="height:42px;padding:0 16px;">🔗 کپی لینک معرفی</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer>
     <div class="container">
@@ -730,6 +755,18 @@
       });
     });
     renderPlatforms("ai");
+
+    // Copy share link
+    const copyShareBtn = document.getElementById("copy-share-btn");
+    if (copyShareBtn) {
+      copyShareBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("https://hamiabasy.github.io/font-ironi/");
+          copyShareBtn.textContent = "✓ لینک کپی شد!";
+          setTimeout(() => { copyShareBtn.textContent = "🔗 کپی لینک معرفی"; }, 2200);
+        } catch (_) {}
+      });
+    }
   </script>
 </body>
 </html>
